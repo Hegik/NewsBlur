@@ -9,6 +9,7 @@ from google import genai
 from google.genai import errors as genai_errors
 from google.genai import types as genai_types
 
+from apps.ask_ai.response_language import with_response_language
 from utils import log as logging
 from utils.llm_models import (
     ANTHROPIC_CHAT_MODEL,
@@ -29,6 +30,13 @@ def _is_placeholder(key):
 
 class LLMProvider(ABC):
     """Abstract base class for LLM providers."""
+
+    def __init_subclass__(cls, **kwargs):
+        # Fork addition: AI_RESPONSE_LANGUAGE, see response_language.py
+        super().__init_subclass__(**kwargs)
+        for name in ("generate", "stream_response"):
+            if name in cls.__dict__:
+                setattr(cls, name, with_response_language(cls.__dict__[name]))
 
     def __init__(self, model_config: Optional[dict] = None):
         self.model_config = model_config or {}
