@@ -1,6 +1,9 @@
 Mercury = require('@jocmp/mercury-parser')
 log    = require './log.js'
 
+# Site-specific extractors (fork addition, see site_extractors.js)
+Mercury.addExtractor(extractor) for extractor in require('./site_extractors.js')
+
 original_text = (app) =>
     DEV = process.env.NODE_ENV == 'development' or process.env.NODE_ENV == 'docker' or process.env.NODE_ENV == 'debug'
 

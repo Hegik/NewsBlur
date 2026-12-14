@@ -8,6 +8,9 @@
 
   log = require('./log.js');
 
+  // Site-specific extractors (fork addition, see site_extractors.js)
+  require('./site_extractors.js').forEach((extractor) => Mercury.addExtractor(extractor));
+
   original_text = (app) => {
     var DEV;
     DEV = process.env.NODE_ENV === 'development' || process.env.NODE_ENV === 'docker' || process.env.NODE_ENV === 'debug';
